@@ -1,0 +1,25 @@
+{
+  "vulnerable": [
+    {"check_id": "s3_public_bucket", "resource": "lab-public-policy"},
+    {"check_id": "s3_public_bucket", "resource": "lab-public-acl"},
+    {"check_id": "s3_object_acls_allowed", "resource": "lab-object-acls"},
+    {"check_id": "sg_admin_port_open", "resource": "lab-ssh-open"},
+    {"check_id": "sg_admin_port_open", "resource": "lab-rdp-ipv6-open"},
+    {"check_id": "sg_admin_port_open", "resource": "lab-all-ports-open"},
+    {"check_id": "iam_user_no_mfa", "resource": "lab-console-no-mfa"},
+    {"check_id": "iam_old_access_key", "resource": "lab-old-key"},
+    {"check_id": "iam_full_admin", "resource": "lab-admins"},
+    {"check_id": "iam_full_admin", "resource": "lab-admin-role"},
+    {"check_id": "cloudtrail_not_logging", "resource": "lab-stopped-trail"}
+  ],
+  "decoys": [
+    {"resource": "lab-public-policy-blocked", "why": "Block Public Access overrides its public policy"},
+    {"resource": "lab-private", "why": "Private bucket"},
+    {"resource": "lab-https-open", "why": "Only port 443 is open to the internet"},
+    {"resource": "lab-ssh-internal", "why": "SSH is open to a private range only"},
+    {"resource": "lab-console-with-mfa", "why": "Console user with an MFA device"},
+    {"resource": "lab-ci-bot", "why": "No console password, and a new access key"},
+    {"resource": "lab-mfa-only-admins", "why": "Full-admin policy is conditional on MFA"},
+    {"resource": "lab-s3-admin-role", "why": "Full access to one service only"}
+  ]
+}
