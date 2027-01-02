@@ -583,7 +583,7 @@ requires-dist = [
     { name = "langfuse", marker = "extra == 'tracing'", specifier = ">=3.0" },
     { name = "langgraph", specifier = ">=1.0" },
     { name = "langgraph-checkpoint-postgres", specifier = ">=3.0" },
-    { name = "mcp", specifier = ">=1.10" },
+    { name = "mcp", specifier = ">=2.4" },
     { name = "ollama", specifier = ">=0.4" },
     { name = "openai", specifier = ">=2.0" },
     { name = "prometheus-client", specifier = ">=0.21" },
